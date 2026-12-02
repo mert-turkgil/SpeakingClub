@@ -4,6 +4,7 @@ using System.Net;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Options;
@@ -57,7 +58,7 @@ namespace SpeakingClub.Services.Email
                 await client.ConnectAsync(_options.Host, _options.Port, socket, ct);
                 if (!string.IsNullOrEmpty(_options.Username))
                     await client.AuthenticateAsync(_options.Username, _options.Password, ct);
-                await client.SendAsync(message, ct);
+                await client.SendAsync(new SendRequest(message), ct);
             }
             catch (AuthenticationException ex)
             {
